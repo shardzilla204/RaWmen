@@ -1,0 +1,29 @@
+[
+    {
+        "DialogueID": "OldMan0",
+        "DialogueLines":
+        [
+            {
+                "ID": "OldMan00",
+                "Speaker": "Old Man",
+                "Text": "Why hello there, little Chinese boy."
+            },
+            {
+                "ID": "OldMan01",
+                "Speaker": "Old Man",
+                "Text": "Can I have some noodles?"
+            }
+        ]
+    },
+    {
+        "DialogueID": "ChadThundercock0",
+        "DialogueLines":
+        [
+            {
+                "ID": "ChadThundercock00",
+                "Speaker": "Chad Thundercock",
+                "Text": "I'm enjoying my noodles. Leave me alone."
+            }
+        ]
+    }
+]

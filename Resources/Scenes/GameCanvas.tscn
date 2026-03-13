@@ -1,0 +1,101 @@
+[gd_scene load_steps=18 format=3 uid="uid://c3caelr5awute"]
+
+[ext_resource type="Script" uid="uid://c1r4nicl4fjs3" path="res://Resources/Scripts/GameCanvas.cs" id="1_gpord"]
+[ext_resource type="Sky" uid="uid://dnd8xjnyqc1ps" path="res://Resources/Sky.tres" id="2_3v2sg"]
+[ext_resource type="Shader" uid="uid://b17pk1iwigxs7" path="res://Resources/Shaders/PostProcessing.gdshader" id="4_7m8rt"]
+[ext_resource type="PackedScene" uid="uid://b1pn5gclxqi2a" path="res://Resources/Scenes/BaseModel2026.tscn" id="4_ymyvt"]
+[ext_resource type="Script" uid="uid://dcagc5kufmaib" path="res://Resources/Scripts/NPC.cs" id="5_0s3f8"]
+[ext_resource type="PackedScene" uid="uid://bh71k2f1dcpj5" path="res://Resources/Scenes/Player.tscn" id="6_3v2sg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cm0pq"]
+render_priority = 0
+shader = ExtResource("4_7m8rt")
+shader_parameter/dither_amount = 0.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_fos0i"]
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="Environment" id="Environment_rxg2q"]
+sky = ExtResource("2_3v2sg")
+ambient_light_source = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_45ilb"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0s3f8"]
+material = SubResource("StandardMaterial3D_45ilb")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0s3f8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0s3f8"]
+albedo_color = Color(0.617368, 0.515173, 0.300066, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_t6vef"]
+material = SubResource("StandardMaterial3D_0s3f8")
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_e2jdn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2aak1"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kth10"]
+size = Vector3(10, 1, 10)
+
+[node name="GameCanvas" type="Node3D"]
+script = ExtResource("1_gpord")
+
+[node name="PS2Shader" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_cm0pq")
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_fos0i")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_rxg2q")
+
+[node name="Node" type="Node3D" parent="."]
+
+[node name="BaseModel2026" parent="Node" instance=ExtResource("4_ymyvt")]
+visible = false
+
+[node name="OldMan" type="MeshInstance3D" parent="Node" node_paths=PackedStringArray("_interactArea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.511732, -3.437)
+mesh = SubResource("CapsuleMesh_0s3f8")
+skeleton = NodePath("")
+script = ExtResource("5_0s3f8")
+_speakerName = "Old Man"
+_interactArea = NodePath("Area3D")
+
+[node name="Area3D" type="Area3D" parent="Node/OldMan"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node/OldMan/Area3D"]
+shape = SubResource("CapsuleShape3D_0s3f8")
+
+[node name="ChadThundercock" type="MeshInstance3D" parent="Node" node_paths=PackedStringArray("_interactArea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75881, -0.434876, -3.73967)
+mesh = SubResource("CapsuleMesh_t6vef")
+skeleton = NodePath("")
+script = ExtResource("5_0s3f8")
+_speakerName = " Chad Thundercock"
+_interactArea = NodePath("Area3D")
+
+[node name="Area3D" type="Area3D" parent="Node/ChadThundercock"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node/ChadThundercock/Area3D"]
+shape = SubResource("CapsuleShape3D_0s3f8")
+
+[node name="Player" parent="." instance=ExtResource("6_3v2sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.727689, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+physics_material_override = SubResource("PhysicsMaterial_e2jdn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_2aak1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+mesh = SubResource("BoxMesh_kth10")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 2.81577, 0)
+shadow_enabled = true

@@ -1,0 +1,33 @@
+[gd_scene load_steps=11 format=3 uid="uid://4wxm5crawgcc"]
+
+[ext_resource type="Script" uid="uid://dr3m4pmwvf12c" path="res://Resources/Scripts/RaWmen.cs" id="1_y31c0"]
+[ext_resource type="Script" uid="uid://ceedvy1r4pnur" path="res://Resources/Scripts/PackedScenes.cs" id="2_ng1uy"]
+[ext_resource type="PackedScene" uid="uid://l3ruhg8or1jt" path="res://Resources/Scenes/MainMenuCanvas.tscn" id="3_21n6d"]
+[ext_resource type="PackedScene" uid="uid://bmn4atluxi0d" path="res://Resources/Scenes/DialogueInterface.tscn" id="4_1ft5q"]
+[ext_resource type="PackedScene" uid="uid://ddxq72jljqnaj" path="res://Resources/Scenes/SettingsCanvas.tscn" id="4_d7e5d"]
+[ext_resource type="PackedScene" uid="uid://c3caelr5awute" path="res://Resources/Scenes/GameCanvas.tscn" id="5_d7e5d"]
+[ext_resource type="PackedScene" uid="uid://bq2tchkd7fnb5" path="res://Resources/Scenes/DialogueChoice.tscn" id="5_tpj5c"]
+[ext_resource type="Script" uid="uid://cu2scw5r30uy" path="res://Resources/Scripts/AudioSettings.cs" id="6_mxi1q"]
+[ext_resource type="Script" uid="uid://brgp736y82u5k" path="res://Resources/Scripts/Dialogue/DialogueManager.cs" id="7_f5xto"]
+[ext_resource type="Script" uid="uid://b4lmcgljoei3h" path="res://Resources/Scripts/PrintRich.cs" id="8_qy68t"]
+
+[node name="RaWmen" type="Node" node_paths=PackedStringArray("_packedScenes")]
+script = ExtResource("1_y31c0")
+_packedScenes = NodePath("PackedScenes")
+
+[node name="PrintRich" type="Node" parent="."]
+script = ExtResource("8_qy68t")
+
+[node name="PackedScenes" type="Node" parent="."]
+script = ExtResource("2_ng1uy")
+_dialogueInterface = ExtResource("4_1ft5q")
+_dialogueChoice = ExtResource("5_tpj5c")
+_mainMenuCanvas = ExtResource("3_21n6d")
+_settingsCanvas = ExtResource("4_d7e5d")
+_gameCanvas = ExtResource("5_d7e5d")
+
+[node name="Audio" type="Node" parent="."]
+script = ExtResource("6_mxi1q")
+
+[node name="DialogueManager" type="Node" parent="."]
+script = ExtResource("7_f5xto")

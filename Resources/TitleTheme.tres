@@ -1,0 +1,29 @@
+[gd_resource type="Theme" load_steps=5 format=3 uid="uid://c86giisiw5dbe"]
+
+[ext_resource type="FontFile" uid="uid://byvt8j7w0emv6" path="res://Assets/Fonts/DemonPanic/Demon Panic.otf" id="1_7j5aj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3n56c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yn3i3"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3n56c"]
+bg_color = Color(0.844583, 0.697784, 0.571506, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[resource]
+default_font = ExtResource("1_7j5aj")
+default_font_size = 20
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/constants/outline_size = 10
+Button/styles/focus = SubResource("StyleBoxEmpty_3n56c")
+Button/styles/hover = SubResource("StyleBoxFlat_yn3i3")
+HSlider/styles/slider = SubResource("StyleBoxFlat_3n56c")
+Label/constants/outline_size = 10

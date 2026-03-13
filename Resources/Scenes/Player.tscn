@@ -1,0 +1,135 @@
+[gd_scene load_steps=17 format=3 uid="uid://bh71k2f1dcpj5"]
+
+[ext_resource type="Script" uid="uid://cakbm368hl0dt" path="res://Resources/Scripts/Player.cs" id="1_8wa1s"]
+[ext_resource type="Script" uid="uid://dmk7fjex44xuh" path="res://Resources/Scripts/PlayerController.cs" id="2_ggsfe"]
+[ext_resource type="Script" uid="uid://dmbakeljip573" path="res://Resources/Scripts/PlayerCamera.cs" id="3_4wyp0"]
+[ext_resource type="Script" uid="uid://dey60d183wxre" path="res://Resources/Scripts/PlayerInterface.cs" id="4_pjq7h"]
+[ext_resource type="Theme" uid="uid://ymtpdwby3exy" path="res://Resources/DefaultTheme.tres" id="4_q3a7p"]
+[ext_resource type="Texture2D" uid="uid://ck47j1uddk8to" path="res://Assets/Images/Circle.png" id="6_4wyp0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gpord"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hv5ql"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4wyp0"]
+animation = &"HeadBob"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4wyp0"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_buvi1"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_vji5v"]
+states/End/position = Vector2(486, 92)
+states/HeadBob/node = SubResource("AnimationNodeAnimation_4wyp0")
+states/HeadBob/position = Vector2(344, 92)
+states/Start/position = Vector2(203, 92)
+transitions = ["Start", "HeadBob", SubResource("AnimationNodeStateMachineTransition_4wyp0"), "HeadBob", "End", SubResource("AnimationNodeStateMachineTransition_buvi1")]
+
+[sub_resource type="Animation" id="Animation_4wyp0"]
+resource_name = "HeadBob"
+length = 0.66667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.333333, 0.666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.1, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_buvi1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vji5v"]
+_data = {
+&"HeadBob": SubResource("Animation_4wyp0"),
+&"RESET": SubResource("Animation_buvi1")
+}
+
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_8wa1s"]
+length = 2.5
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("_playerController", "_playerInteract", "_playerInterface", "_playerCamera")]
+script = ExtResource("1_8wa1s")
+_playerController = NodePath("PlayerController")
+_playerInteract = NodePath("PlayerInteract")
+_playerInterface = NodePath("PlayerInterface")
+_playerCamera = NodePath("PlayerCamera")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_gpord")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_hv5ql")
+
+[node name="PlayerController" type="Node3D" parent="."]
+script = ExtResource("2_ggsfe")
+_movementSpeed = 5.0
+
+[node name="PlayerCamera" type="Camera3D" parent="." node_paths=PackedStringArray("_animationTree")]
+script = ExtResource("3_4wyp0")
+_animationTree = NodePath("CameraAnimationTree")
+
+[node name="CameraAnimationTree" type="AnimationTree" parent="PlayerCamera"]
+tree_root = SubResource("AnimationNodeStateMachine_vji5v")
+anim_player = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerCamera/CameraAnimationTree"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_vji5v")
+}
+
+[node name="PlayerInteract" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerInteract"]
+shape = SubResource("SeparationRayShape3D_8wa1s")
+
+[node name="PlayerInterface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("4_q3a7p")
+script = ExtResource("4_pjq7h")
+
+[node name="TextureRect" type="TextureRect" parent="PlayerInterface"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+pivot_offset = Vector2(20, 20)
+texture = ExtResource("6_4wyp0")
+expand_mode = 1
+stretch_mode = 5

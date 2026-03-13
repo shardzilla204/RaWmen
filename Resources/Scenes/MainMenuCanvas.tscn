@@ -1,0 +1,127 @@
+[gd_scene load_steps=7 format=3 uid="uid://l3ruhg8or1jt"]
+
+[ext_resource type="Theme" uid="uid://ymtpdwby3exy" path="res://Resources/DefaultTheme.tres" id="1_xmw4o"]
+[ext_resource type="Texture2D" uid="uid://dtaitanxlx6xs" path="res://Assets/Images/BackgroundPlaceholder.jpg" id="2_ddepg"]
+[ext_resource type="Theme" uid="uid://c86giisiw5dbe" path="res://Resources/TitleTheme.tres" id="3_ddepg"]
+[ext_resource type="Script" uid="uid://123f8ihyokwi" path="res://Resources/Scripts/MainMenuCanvas.cs" id="3_xmw4o"]
+[ext_resource type="FontFile" uid="uid://bg0n4rkuf4in0" path="res://Assets/Fonts/Ascender/Ascender.ttf" id="4_jtc5w"]
+[ext_resource type="Script" uid="uid://bcwh0q2q6sxxy" path="res://Resources/Scripts/CustomButton.cs" id="5_ddepg"]
+
+[node name="MainMenuCanvas" type="TextureRect" node_paths=PackedStringArray("_startButton", "_optionButton", "_exitButton")]
+self_modulate = Color(0.25, 0.25, 0.25, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_xmw4o")
+texture = ExtResource("2_ddepg")
+expand_mode = 1
+script = ExtResource("3_xmw4o")
+_startButton = NodePath("MarginContainer/VBoxContainer/VBoxContainer/StartButton")
+_optionButton = NodePath("MarginContainer/VBoxContainer/VBoxContainer/OptionButton")
+_exitButton = NodePath("MarginContainer/VBoxContainer/VBoxContainer/ExitButton")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+self_modulate = Color(0.844583, 0.697784, 0.571506, 1)
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("3_ddepg")
+theme_override_colors/font_outline_color = Color(0.32978, 0.160021, 0.0500655, 1)
+theme_override_constants/outline_size = 25
+theme_override_font_sizes/font_size = 150
+text = "RaWmen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("4_jtc5w")
+theme_override_font_sizes/font_size = 100
+flat = true
+script = ExtResource("5_ddepg")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/StartButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_jtc5w")
+theme_override_font_sizes/font_size = 65
+text = "Start"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("4_jtc5w")
+theme_override_font_sizes/font_size = 100
+flat = true
+script = ExtResource("5_ddepg")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/OptionButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_jtc5w")
+theme_override_font_sizes/font_size = 65
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("4_jtc5w")
+theme_override_font_sizes/font_size = 100
+flat = true
+script = ExtResource("5_ddepg")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/ExitButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_jtc5w")
+theme_override_font_sizes/font_size = 65
+text = "Exit"
+horizontal_alignment = 1
+vertical_alignment = 1

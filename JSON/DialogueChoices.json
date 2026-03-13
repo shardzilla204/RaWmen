@@ -1,0 +1,45 @@
+[
+    {
+        "DialogueLineID": "OldMan00",
+        "DialogueChoices":
+        [
+            {
+                "Response": "Hello",
+                "NextID": "1",
+                "Conditions": []
+            },
+            {
+                "Response": "Goodbye",
+                "NextID": "",
+                "Conditions": []
+            }
+        ]
+    },
+    {
+        "DialogueLineID": "OldMan01",
+        "DialogueChoices":
+        [
+            {
+                "Response": "Of course",
+                "NextID": "",
+                "Conditions": []
+            },
+            {
+                "Response": "No",
+                "NextID": "",
+                "Conditions": []
+            }
+        ]
+    },
+    {
+        "DialogueLineID": "ChadThundercock00",
+        "DialogueChoices":
+        [
+            {
+                "Response": "My apologies",
+                "NextID": "",
+                "Conditions": []
+            }
+        ]
+    }
+]

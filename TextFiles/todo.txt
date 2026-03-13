@@ -1,0 +1,6 @@
+To-Do:
+- Create dialogue text box
+- Add scene transition
+- Type in dialogue letter by letter
+
+Bugs:

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1pn5gclxqi2a"]
+
+[ext_resource type="PackedScene" uid="uid://b4u5gp2rcbkqx" path="res://Resources/Scenes/base model 2026.blend" id="1_h0pvh"]
+
+[node name="BaseModel2026" instance=ExtResource("1_h0pvh")]
+
+[node name="Skeleton3D" parent="Armature" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0202869, 0, 0.00595152)

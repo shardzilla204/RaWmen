@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://2qg2xog72ftq"]
+
+[ext_resource type="Theme" uid="uid://dh3nlcgc1woic" path="res://Resources/SliderTheme.tres" id="1_0d5nk"]
+[ext_resource type="Script" uid="uid://ca63awgpry8uw" path="res://Resources/Scripts/VolumeSlider.cs" id="2_t4dg3"]
+[ext_resource type="FontFile" uid="uid://bg0n4rkuf4in0" path="res://Assets/Fonts/Ascender/Ascender.ttf" id="3_5l38u"]
+
+[node name="VolumeSlider" type="VBoxContainer" node_paths=PackedStringArray("_busLabel", "_volumeSlider")]
+custom_minimum_size = Vector2(650, 75)
+size_flags_horizontal = 4
+theme = ExtResource("1_0d5nk")
+theme_override_constants/separation = 10
+script = ExtResource("2_t4dg3")
+_audioBus = -1
+_busLabel = NodePath("BusLabel")
+_volumeSlider = NodePath("VolumeSlider")
+
+[node name="BusLabel" type="Label" parent="."]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5l38u")
+theme_override_font_sizes/font_size = 50
+text = "Volume"
+horizontal_alignment = 1
+
+[node name="VolumeSlider" type="HSlider" parent="."]
+layout_mode = 2
+min_value = -80.0
+max_value = 6.0
+value = -37.0

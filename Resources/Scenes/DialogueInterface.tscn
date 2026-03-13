@@ -1,0 +1,98 @@
+[gd_scene load_steps=6 format=3 uid="uid://bmn4atluxi0d"]
+
+[ext_resource type="Theme" uid="uid://ymtpdwby3exy" path="res://Resources/DefaultTheme.tres" id="1_1pklg"]
+[ext_resource type="PackedScene" uid="uid://bq2tchkd7fnb5" path="res://Resources/Scenes/DialogueChoice.tscn" id="1_sehq3"]
+[ext_resource type="Script" uid="uid://b7v08rxi4b43" path="res://Resources/Scripts/DialogueInterface.cs" id="1_xjgxk"]
+[ext_resource type="Texture2D" uid="uid://whyace10upil" path="res://Assets/Images/RoundSquare.png" id="2_prmsq"]
+[ext_resource type="Script" uid="uid://cetcvsomye6vh" path="res://Resources/Scripts/DialogueChoiceContainer.cs" id="3_fhp0b"]
+
+[node name="DialogueInterface" type="MarginContainer" node_paths=PackedStringArray("_delayTimer", "_speakerLabel", "_dialogueLabel", "_dialogueChoiceContainer")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1pklg")
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+script = ExtResource("1_xjgxk")
+_delay = 0.03
+_delayTimer = NodePath("DelayTimer")
+_speakerLabel = NodePath("NinePatchRect/SpeakerLabel")
+_dialogueLabel = NodePath("NinePatchRect/MarginContainer/DialogueLabel")
+_dialogueChoiceContainer = NodePath("Placeholder/DialogueChoiceContainer")
+
+[node name="Placeholder" type="Control" parent="."]
+layout_mode = 2
+
+[node name="DialogueChoiceContainer" type="VBoxContainer" parent="Placeholder"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -219.0
+offset_top = -250.0
+offset_bottom = -38.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 5
+script = ExtResource("3_fhp0b")
+metadata/_edit_group_ = true
+
+[node name="DialogueChoice" parent="Placeholder/DialogueChoiceContainer" instance=ExtResource("1_sehq3")]
+layout_mode = 2
+IsSelected = true
+
+[node name="DialogueChoice2" parent="Placeholder/DialogueChoiceContainer" instance=ExtResource("1_sehq3")]
+layout_mode = 2
+
+[node name="DialogueChoice3" parent="Placeholder/DialogueChoiceContainer" instance=ExtResource("1_sehq3")]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+self_modulate = Color(0, 0, 0, 0.25)
+custom_minimum_size = Vector2(650, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("2_prmsq")
+patch_margin_left = 64
+patch_margin_top = 64
+patch_margin_right = 64
+patch_margin_bottom = 64
+
+[node name="SpeakerLabel" type="Label" parent="NinePatchRect"]
+layout_mode = 1
+offset_left = 25.0
+offset_top = -35.0
+offset_right = 206.0
+offset_bottom = -7.0
+theme_override_font_sizes/font_size = 30
+text = "Chad Thundercock"
+vertical_alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="NinePatchRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="DialogueLabel" type="Label" parent="NinePatchRect/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 25
+text = "Lorem ipsum dolor sit amet consectetur adipiscing elit. Sit amet consectetur adipiscing elit quisque faucibus ex."
+autowrap_mode = 3
+
+[node name="DelayTimer" type="Timer" parent="."]

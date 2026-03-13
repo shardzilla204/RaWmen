@@ -1,0 +1,19 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://dh3nlcgc1woic"]
+
+[ext_resource type="Texture2D" uid="uid://d3pjqg4vtykdb" path="res://Assets/Images/Kamaboko.png" id="1_7voys"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7voys"]
+bg_color = Color(0.844583, 0.697784, 0.571506, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[resource]
+HSlider/icons/grabber = ExtResource("1_7voys")
+HSlider/icons/grabber_highlight = ExtResource("1_7voys")
+HSlider/styles/slider = SubResource("StyleBoxFlat_7voys")
